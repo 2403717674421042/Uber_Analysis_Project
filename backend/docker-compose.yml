@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: uber
+      POSTGRES_PASSWORD: uber
+      POSTGRES_DB: uberdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://uber:uber@db:5432/uberdb
+    depends_on:
+      - db
+    volumes:
+      - ./models:/app/models
+
+volumes:
+  pgdata:
